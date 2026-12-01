@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Calendário de Postagens & Promoções</title>
+  <title>Calendário de Postagens, Promoções & Cursos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -23,6 +23,7 @@
       --accent-purple-hover: #6d28d9;
       --accent-orange: #ff6b00;
       --accent-orange-hover: #e55a00;
+      --accent-teal: #0d9488;
       --text: #0f172a;
       --text-muted: #64748b;
       --gold-bg: #fffbeb;
@@ -47,7 +48,7 @@
       background-color: var(--bg);
       color: var(--text);
       padding: 16px;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -168,24 +169,69 @@
       box-shadow: 0 8px 18px rgba(255, 107, 0, 0.18);
     }
 
-    /* Seção de Promoções abaixo do calendário */
-    .secao-promocoes {
+    /* Cards de Cursos Especializados (Bloqueados / Em Breve) */
+    .card-dia.card-curso {
+      border-color: #cbd5e1;
+    }
+    .card-dia.card-curso:hover {
+      border-color: #475569;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+    }
+    .overlay-bloqueado {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(1.5px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #ffffff;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .overlay-bloqueado .lock-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .overlay-bloqueado span {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Seções Extras Abaixo do Calendário */
+    .secao-extra {
       margin-top: 34px;
       padding-top: 24px;
       border-top: 2px dashed var(--border);
     }
-    .secao-promocoes-header {
+    .secao-extra-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
-      background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
       padding: 14px 18px;
       border-radius: var(--radius-lg);
-      border: 1px solid #fed7aa;
       box-shadow: var(--shadow-sm);
       flex-wrap: wrap;
       gap: 10px;
+    }
+    .secao-promocoes-header {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
+      border: 1px solid #fed7aa;
     }
     .secao-promocoes-header h2 {
       font-size: 1.15rem;
@@ -200,6 +246,25 @@
       color: #c2410c;
       font-weight: 500;
     }
+
+    .secao-cursos-header {
+      background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+      border: 1px solid #99f6e4;
+    }
+    .secao-cursos-header h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #115e59;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .secao-cursos-header p {
+      font-size: 0.82rem;
+      color: #0f766e;
+      font-weight: 500;
+    }
+
     .badge-promo {
       background: var(--accent-orange);
       color: #ffffff;
@@ -208,6 +273,15 @@
       font-size: 0.66rem;
       font-weight: 800;
       box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+    }
+    .badge-em-breve {
+      background: #334155;
+      color: #f8fafc;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
     }
 
     /* Thumbnails e Prévia de Vídeo */
@@ -245,7 +319,7 @@
       border-radius: 6px;
       font-size: 0.72rem;
       font-weight: 700;
-      z-index: 2;
+      z-index: 4;
     }
     .badges-direita {
       position: absolute;
@@ -255,7 +329,7 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 4px;
-      z-index: 2;
+      z-index: 4;
     }
     .badge-especial {
       background: #f59e0b;
@@ -291,6 +365,10 @@
       background: #fff7ed;
       border-top-color: #fed7aa;
     }
+    .info-evento-card.curso-info {
+      background: #f8fafc;
+      border-top-color: #e2e8f0;
+    }
     .info-evento-card .titulo-evento {
       font-size: 0.75rem;
       font-weight: 700;
@@ -304,6 +382,9 @@
     .info-evento-card.promo-info .titulo-evento {
       color: #9a3412;
     }
+    .info-evento-card.curso-info .titulo-evento {
+      color: #1e293b;
+    }
     .info-evento-card .eixo-evento {
       font-size: 0.65rem;
       font-weight: 600;
@@ -314,10 +395,76 @@
     .info-evento-card.promo-info .eixo-evento {
       color: #c2410c;
     }
+    .info-evento-card.curso-info .eixo-evento {
+      color: #64748b;
+    }
     .sem-arte {
       color: var(--text-muted);
       font-size: 0.8rem;
       font-weight: 500;
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    /* Modal de Aviso (Curso Indisponível) */
+    #modalAvisoCurso {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 2500;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .aviso-curso-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 420px;
+      width: 100%;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: popIn 0.2s ease-out;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .aviso-curso-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #fef3c7;
+      color: #d97706;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .aviso-curso-box h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .aviso-curso-subtitulo {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .aviso-curso-box p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text-muted);
     }
 
     /* Modal de Edição */
@@ -953,16 +1100,43 @@
 
   <div id="grade" class="grid-calendario"></div>
 
-  <!-- SEÇÃO DE IMAGENS PARA PROMOÇÕES -->
-  <section class="secao-promocoes">
-    <div class="secao-promocoes-header">
+  <!-- SEÇÃO 1: IMAGENS PARA PROMOÇÕES -->
+  <section class="secao-extra">
+    <div class="secao-extra-header secao-promocoes-header">
       <div>
         <h2>🏷️ Artes de Promoções & Ofertas</h2>
-        <p>Clique em uma arte promocional para editar valores, botão "Garantir minha vaga" movível e selos de datas comerciais (Black Friday, Natal, Maio Amarelo, etc.)</p>
+        <p>Clique em uma arte promocional para editar valores, botão "Garantir minha vaga" movível e selos de datas comerciais</p>
       </div>
     </div>
     <div id="gradePromocoes" class="grid-calendario"></div>
   </section>
+
+  <!-- SEÇÃO 2: CURSOS ESPECIALIZADOS (INDISPONÍVEL / EM BREVE) -->
+  <section class="secao-extra">
+    <div class="secao-extra-header secao-cursos-header">
+      <div>
+        <h2>🎓 Cursos Especializados</h2>
+        <p>Pré-visualização das artes de cursos especializados — em breve estarão liberadas para edição e download</p>
+      </div>
+    </div>
+    <div id="gradeCursosEspecializados" class="grid-calendario"></div>
+  </section>
+
+  <!-- MODAL DE AVISO: CURSO ESPECIALIZADO INDISPONÍVEL -->
+  <div id="modalAvisoCurso" onclick="fecharModalAvisoCurso(event)">
+    <div class="aviso-curso-box" onclick="event.stopPropagation()">
+      <div class="aviso-curso-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <span class="aviso-curso-subtitulo" id="avisoCursoNome">Curso Especializado</span>
+      <h3>Imagem indisponível para download</h3>
+      <p>Em breve os cursos especializados serão liberados e as imagens estarão disponíveis para serem editadas e postadas nas suas redes sociais.</p>
+      <button type="button" class="btn btn-primary" onclick="fecharModalAvisoCurso()">Entendi</button>
+    </div>
+  </div>
 
   <!-- MODAL DE EDIÇÃO -->
   <div id="modalEditor">
@@ -1012,7 +1186,7 @@
             <small>Arraste cada item na arte</small>
           </div>
 
-          <!-- Galeria de Selos Sazonais (Sazonalidade de Mercado) -->
+          <!-- Galeria de Selos Sazonais -->
           <div class="form-group">
             <label>Selo Sazonal por Cima da Imagem</label>
             <div class="selos-sazonais-grid">
@@ -1119,13 +1293,11 @@
             </label>
           </div>
 
-          <!-- Texto Superior com suporte a quebra de linha (Enter) -->
           <div class="form-group">
             <label for="inputTextoTopo">Texto da Faixa Superior (Enter = Nova Linha)</label>
             <textarea id="inputTextoTopo" class="textarea-topo" rows="2" oninput="atualizarTextoTopo(this.value)">SEU TEXTO PRINCIPAL AQUI</textarea>
           </div>
 
-          <!-- WhatsApp / Contato na Faixa Inferior -->
           <div class="form-group">
             <label>WhatsApp / Contato (Faixa Inferior)</label>
             <input type="text" id="inputTelefone" value="(81) 99999-9999" oninput="atualizarTelefone(this.value)">
@@ -1139,7 +1311,6 @@
             </div>
           </div>
 
-          <!-- Cores Exclusivas das Faixas -->
           <div class="form-group">
             <label>Cor de Fundo das Faixas</label>
             <div class="palette-row">
@@ -1254,7 +1425,6 @@
     let textoTelefoneObj = null;
     let iconeWhatsObj = null;
 
-    // Objetos independentes da Promoção
     let grupoPromocaoObj = null;
     let grupoCtaPromoObj = null;
     let seloSazonalObj = null;
@@ -1272,8 +1442,47 @@
       </svg>`;
 
     // =========================================================================
-    // SELOS VETORIAIS SAZONAIS PARA PROMOÇÕES (PRINCIPAIS EVENTOS DO MERCADO)
+    // CURSOS ESPECIALIZADOS (Mude bloqueado: false quando liberar no futuro)
     // =========================================================================
+    const cursosEspecializados = [
+      {
+        arquivoBase: "curso-1",
+        titulo: "Transporte Coletivo de Passageiros",
+        categoria: "Resolução CONTRAN 789",
+        bloqueado: true
+      },
+      {
+        arquivoBase: "curso-2",
+        titulo: "Transporte Escolar",
+        categoria: "Formação & Atualização",
+        bloqueado: true
+      },
+      {
+        arquivoBase: "curso-3",
+        titulo: "MOPP — Produtos Perigosos",
+        categoria: "Cargas Perigosas",
+        bloqueado: true
+      },
+      {
+        arquivoBase: "curso-4",
+        titulo: "Veículos de Emergência",
+        categoria: "Ambulância & Resgate",
+        bloqueado: true
+      },
+      {
+        arquivoBase: "curso-5",
+        titulo: "Cargas Indivisíveis",
+        categoria: "Transporte Especial",
+        bloqueado: true
+      },
+      {
+        arquivoBase: "curso-6",
+        titulo: "Motofrete & Mototáxi",
+        categoria: "Duas Rodas Profissional",
+        bloqueado: true
+      }
+    ];
+
     const selosSazonaisSVG = {
       blackfriday: `
         <svg xmlns="http://www.w3.org/2000/svg" width="380" height="150" viewBox="0 0 380 150">
@@ -1475,6 +1684,7 @@
       });
       atualizarGradeDoMes();
       carregarGradePromocoes();
+      carregarGradeCursosEspecializados();
 
       document.addEventListener('fullscreenchange', redimensionarAoMudarTamanho);
       document.addEventListener('webkitfullscreenchange', redimensionarAoMudarTamanho);
@@ -1667,6 +1877,81 @@
           card.style.cursor = 'default';
         }
       }
+    }
+
+    // =========================================================================
+    // CARREGAMENTO DA GRADE DE CURSOS ESPECIALIZADOS (INDISPONÍVEL / EM BREVE)
+    // =========================================================================
+    async function carregarGradeCursosEspecializados() {
+      const gradeCursos = document.getElementById('gradeCursosEspecializados');
+      gradeCursos.innerHTML = '';
+
+      for (let i = 0; i < cursosEspecializados.length; i++) {
+        const curso = cursosEspecializados[i];
+        const card = document.createElement('div');
+        card.className = 'card-dia card-curso';
+        card.innerHTML = `
+          <div class="dia-tag">Curso #${i + 1}</div>
+          <div class="badges-direita">
+            ${curso.bloqueado ? `<div class="badge-em-breve">🔒 Em Breve</div>` : `<div class="badge-tipo">🎓 Liberado</div>`}
+          </div>
+          <div class="thumb-wrapper" id="thumb-curso-${i}">
+            <span class="sem-arte">Carregando...</span>
+          </div>
+          <div class="info-evento-card curso-info">
+            <span class="titulo-evento">${curso.titulo}</span>
+            <span class="eixo-evento">${curso.categoria}</span>
+          </div>
+        `;
+        gradeCursos.appendChild(card);
+
+        let urlEncontrada = null;
+        for (const ext of ['.jpg', '.png', '.jpeg', '.jpg.jpg']) {
+          urlEncontrada = await verificarImagemExiste(`${curso.arquivoBase}${ext}`);
+          if (urlEncontrada) break;
+        }
+
+        const thumbEl = document.getElementById(`thumb-curso-${i}`);
+        const cadeadoOverlay = curso.bloqueado ? `
+          <div class="overlay-bloqueado">
+            <div class="lock-circle">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <span>Em breve</span>
+          </div>
+        ` : '';
+
+        if (urlEncontrada) {
+          thumbEl.innerHTML = `<img src="${urlEncontrada}" alt="${curso.titulo}">${cadeadoOverlay}`;
+        } else {
+          thumbEl.innerHTML = `<span class="sem-arte">Adicione ${curso.arquivoBase}.jpg</span>${cadeadoOverlay}`;
+        }
+
+        // Ao clicar, bloqueia download/edição e exibe o aviso de "Em breve"
+        card.onclick = () => {
+          if (curso.bloqueado) {
+            abrirModalAvisoCurso(curso.titulo);
+          } else if (urlEncontrada) {
+            abrirNoEditor(
+              { tipo: 'imagem', arquivos: [urlEncontrada] },
+              { evento: curso.titulo, eixo: curso.categoria },
+              curso.arquivoBase
+            );
+          }
+        };
+      }
+    }
+
+    function abrirModalAvisoCurso(tituloCurso) {
+      document.getElementById('avisoCursoNome').innerText = tituloCurso;
+      document.getElementById('modalAvisoCurso').style.display = 'flex';
+    }
+
+    function fecharModalAvisoCurso() {
+      document.getElementById('modalAvisoCurso').style.display = 'none';
     }
 
     function alterarFormato(novoFormato) {
@@ -2024,9 +2309,6 @@
       canvas.renderAll();
     }
 
-    // =========================================================================
-    // SELO SAZONAL POR CIMA DA IMAGEM (BLACK FRIDAY, NATAL, MÃES, PAIS, ETC.)
-    // =========================================================================
     function aplicarSeloSazonal(chave, botaoEl, manterPosicao = false) {
       if (tipoMidiaAtual !== 'promocao' || !selosSazonaisSVG[chave]) return;
 
@@ -2100,9 +2382,6 @@
       canvas.renderAll();
     }
 
-    // =========================================================================
-    // BLOCO CENTRAL DA PROMOÇÃO (VALORES E SELOS)
-    // =========================================================================
     function construirBlocoPromocao() {
       if (!canvas || !canvas.width) return;
 
@@ -2140,7 +2419,6 @@
       const baseW = Math.min(canvas.width * 0.90, 340);
       const elementos = [];
 
-      // 1. Chamada superior ("2 aulas por")
       if (chamada.trim() !== '') {
         elementos.push(new fabric.Text(chamada, {
           fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
@@ -2153,7 +2431,6 @@
         }));
       }
 
-      // 2. Pílula branca "De R$350,00 por"
       if (dePor.trim() !== '') {
         const pillDePorW = baseW * 0.45;
         const pillDePorH = baseW * 0.085;
@@ -2191,7 +2468,6 @@
         elementos.push(rectDePor, txtDePor, linhaRisco);
       }
 
-      // 3. Valor Gigante ("249")
       if (valor.trim() !== '') {
         elementos.push(new fabric.Text(valor, {
           fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
@@ -2205,7 +2481,6 @@
         }));
       }
 
-      // 4. Centavos elevados (",99")
       if (centavos.trim() !== '') {
         elementos.push(new fabric.Text(centavos, {
           fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
@@ -2218,7 +2493,6 @@
         }));
       }
 
-      // 5. Modalidade em destaque ("CARRO OU MOTO (A/B)")
       if (modalidadeFormatada.trim() !== '') {
         elementos.push(new fabric.Text(modalidadeFormatada.toUpperCase(), {
           fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
@@ -2232,7 +2506,6 @@
         }));
       }
 
-      // 6. Selo 1
       if (selo1.trim() !== '') {
         const s1W = baseW * 0.76;
         const s1H = baseW * 0.072;
@@ -2262,7 +2535,6 @@
         );
       }
 
-      // 7. Selo 2
       if (selo2.trim() !== '') {
         const s2W = baseW * 0.90;
         const s2H = baseW * 0.072;
@@ -2315,9 +2587,6 @@
       canvas.renderAll();
     }
 
-    // =========================================================================
-    // BOTÃO "GARANTIR MINHA VAGA" SEPARADO E MOVÍVEL NA ARTE
-    // =========================================================================
     function construirBotaoCtaSeparado() {
       if (!canvas || !canvas.width) return;
 
